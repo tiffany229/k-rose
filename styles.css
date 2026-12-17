@@ -115,7 +115,7 @@ button {
   position: fixed;
   inset: 0;
   z-index: 10000;
-  background: rgba(6, 5, 10, 0.95);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
   display: flex;
@@ -136,12 +136,12 @@ button {
 .age-gate-card {
   max-width: 500px;
   width: 100%;
-  background: linear-gradient(170deg, rgba(28, 20, 36, 0.96) 0%, rgba(11, 10, 18, 0.98) 100%);
+  background: linear-gradient(170deg, #ffffff 0%, #faf7f5 100%);
   border: 1px solid var(--rose-border);
   border-radius: var(--radius-lg);
   padding: 2.5rem 2.15rem;
   text-align: center;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px var(--rose-glow);
+  box-shadow: 0 24px 60px rgba(31, 25, 27, 0.12), 0 0 36px var(--rose-glow);
 }
 
 .age-gate-crest {
