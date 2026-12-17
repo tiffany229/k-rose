@@ -1,0 +1,20 @@
+{
+  "name": "kristina-rose-portfolio",
+  "version": "1.0.0",
+  "description": "Kristina Rose — Irvine, CA, New York City VIP Companion Portfolio & Reservation Suite",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "build": "node build.js",
+    "serve": "npx serve dist -p 3335"
+  },
+  "keywords": [
+    "Kristina Rose",
+    "Irvine, CA",
+    "new-york-city",
+    "portfolio",
+    "vip",
+    "rates"
+  ],
+  "author": "Kristina Rose Private Concierge",
+  "license": "ISC"
+}
