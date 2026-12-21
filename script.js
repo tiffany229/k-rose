@@ -409,7 +409,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let errorDetail = '';
 
     if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
-      errorDetail = 'Web3Forms access key is not configured yet. Please add your Web3Forms key for po@kspecialdoll.com in .env.local or index.html, or email po@kspecialdoll.com directly.';
+      errorDetail = 'Web3Forms access key is not configured yet. Please add your Web3Forms key for krosevip@gmail.com in .env.local or index.html, or email krosevip@gmail.com directly.';
     } else {
       try {
         const response = await fetch(form.action, {
@@ -424,10 +424,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (response.ok && data.success) {
           delivered = true;
         } else {
-          errorDetail = data.message || 'Unable to submit right now. Please email po@kspecialdoll.com directly.';
+          errorDetail = data.message || 'Unable to submit right now. Please email krosevip@gmail.com directly.';
         }
       } catch {
-        errorDetail = 'Network error while transmitting reservation. Please email po@kspecialdoll.com directly.';
+        errorDetail = 'Network error while transmitting reservation. Please email krosevip@gmail.com directly.';
       }
     }
 
@@ -466,10 +466,10 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="status-check-circle">✓</div>
         <div class="status-header-row">Confidential Reservation Transmitted!</div>
         <p class="status-desc-text">
-          Thank you, <strong>${guestName}</strong>. Your inquiry for <strong>${chosenRate}</strong> has been sent to <a href="mailto:po@kspecialdoll.com" style="color:var(--rose-light);text-decoration:underline;">po@kspecialdoll.com</a>.
+          Thank you, <strong>${guestName}</strong>. Your inquiry for <strong>${chosenRate}</strong> has been sent to <a href="mailto:krosevip@gmail.com" style="color:var(--rose-light);text-decoration:underline;">krosevip@gmail.com</a>.
         </p>
         <div class="status-footer-note">
-          Direct Concierge: <a href="mailto:po@kspecialdoll.com" style="color:var(--rose-light);">po@kspecialdoll.com</a> • Irvine, CA
+          Direct Concierge: <a href="mailto:krosevip@gmail.com" style="color:var(--rose-light);">krosevip@gmail.com</a> • Irvine, CA
         </div>
       </div>
     `;
