@@ -420,11 +420,13 @@ document.addEventListener('DOMContentLoaded', () => {
         body: JSON.stringify(payload),
         signal: controller.signal
       });
-      const data = await response.json().catch(() => ({}));
+      const text = await response.text();
+      let data = {};
+      try { data = JSON.parse(text); } catch {}
       if (response.ok && data.success) {
         delivered = true;
       } else {
-        errorDetail = data.message || 'Unable to submit right now. Please email krosevip@gmail.com directly.';
+        errorDetail = data.message || `HTTP ${response.status}: Unable to submit right now. Please email krosevip@gmail.com directly.`;
       }
     } catch (err) {
       errorDetail = err && err.name === 'AbortError'
