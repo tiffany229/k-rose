@@ -402,33 +402,34 @@ document.addEventListener('DOMContentLoaded', () => {
     status.innerHTML = '';
 
     const formData = new FormData(form);
-    const payload = Object.fromEntries(formData);
-    const accessKey = String(payload.access_key || '').trim();
 
     let delivered = false;
     let errorDetail = '';
 
-    if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
-      errorDetail = 'Web3Forms access key is not configured yet. Please add your Web3Forms key for krosevip@gmail.com in .env.local or index.html, or email krosevip@gmail.com directly.';
-    } else {
-      try {
-        const response = await fetch(form.action, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
-        const data = await response.json().catch(() => ({}));
-        if (response.ok && data.success) {
-          delivered = true;
-        } else {
-          errorDetail = data.message || 'Unable to submit right now. Please email krosevip@gmail.com directly.';
-        }
-      } catch {
-        errorDetail = 'Network error while transmitting reservation. Please email krosevip@gmail.com directly.';
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json'
+        },
+        body: formData,
+        signal: controller.signal
+      });
+      const data = await response.json().catch(() => ({}));
+      if (response.ok && (data.success === 'true' || data.success === true)) {
+        delivered = true;
+      } else {
+        errorDetail = data.message || 'Unable to submit right now. Please email krosevip@gmail.com directly.';
       }
+    } catch (err) {
+      errorDetail = err && err.name === 'AbortError'
+        ? 'The reservation server took too long to respond. Please try again or email krosevip@gmail.com directly.'
+        : 'Network error while transmitting reservation. Please email krosevip@gmail.com directly.';
+    } finally {
+      clearTimeout(timeoutId);
     }
 
     if (!delivered) {
