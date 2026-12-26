@@ -453,8 +453,8 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const guestName = escapeHTML((payload.first_name || 'Guest').trim());
-    const chosenRate = escapeHTML((payload.duration || 'Private Appointment').trim());
+    const guestName = escapeHTML(String(formData.get('first_name') || 'Guest').trim());
+    const chosenRate = escapeHTML(String(formData.get('duration') || 'Private Appointment').trim());
 
     if (submitBtn) {
       submitBtn.disabled = true;
