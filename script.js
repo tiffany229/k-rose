@@ -402,7 +402,6 @@ document.addEventListener('DOMContentLoaded', () => {
     status.innerHTML = '';
 
     const formData = new FormData(form);
-    const payload = Object.fromEntries(formData);
 
     let delivered = false;
     let errorDetail = '';
@@ -414,16 +413,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const response = await fetch(form.action, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Accept: 'application/json'
         },
-        body: JSON.stringify(payload),
+        body: formData,
         signal: controller.signal
       });
       const text = await response.text();
       let data = {};
       try { data = JSON.parse(text); } catch {}
-      if (response.ok && data.success) {
+      if (response.ok && (data.success === 'true' || data.success === true)) {
         delivered = true;
       } else {
         errorDetail = data.message || `HTTP ${response.status}: Unable to submit right now. Please email krosevip@gmail.com directly.`;
